@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "netflow-ids-xai"
+version = "0.1.0"
+description = "Leakage-free NetFlow intrusion detection pipeline with SHAP alert explanations and SOC false-positive cost analysis."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12,<3.13"
+authors = [
+    { name = "Moudjib16" },
+]
+dependencies = [
+    "joblib>=1.4.2",
+    "numpy>=1.26.4,<2.2",
+    "pandas>=2.2.2",
+    "scikit-learn>=1.5.2",
+    "shap>=0.46.0",
+    "xgboost>=2.1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+netflow-ids = "netflow_ids.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/netflow_ids"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
